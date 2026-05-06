@@ -1,0 +1,18 @@
+# HyperExecute binaries and runtime artifacts
+LT
+hyperexecute
+hyperexecute-cli.log
+.updatedhyperexecute.yaml
+.hyperexecute/
+*.zip
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.env
+reports/

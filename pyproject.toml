@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "salesgenie-playwright-behave"
+version = "0.1.0"
+description = "Salesgenie registration tests with Playwright + Behave on HyperExecute"
+authors = ["Kuldeep Singh <kuldeepsingh701103@gmail.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.10"
+playwright = "^1.44.0"
+behave = "^1.2.6"
+Paver = "^1.3.4"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

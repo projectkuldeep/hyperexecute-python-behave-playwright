@@ -1,0 +1,62 @@
+---
+version: 0.1
+globalTimeout: 150
+testSuiteTimeout: 150
+testSuiteStep: 150
+
+runson: mac
+
+autosplit: true
+retryOnFailure: true
+
+maxRetries: 1
+concurrency: 2
+
+env:
+  TARGET_OS: MacOS Catalina
+  PYTHONUNBUFFERED: "1"
+
+# cacheKey: '{{ checksum "pyproject.toml" }}'
+# cacheDirectories:
+#   - .venv
+
+shell: bash
+runtime:
+    language: python
+    version: "3.11"
+
+pre:
+  - npm install playwright@1.51.0 --save-exact
+  - npx playwright install
+  - python3 -m pip install playwright==1.51.0
+  - python3 -m pip install paver
+  - python3 -m pip install poetry
+  - python3 -m poetry config virtualenvs.path
+  - python3 -m poetry env list
+  - rm -rf ~/.cache/pypoetry/virtualenvs/*
+  - python3 -m poetry env list
+  - python3 -m poetry config virtualenvs.in-project false
+  - python3 -m poetry config virtualenvs.path ~/.virtualenvs
+  - python3 -m poetry -C . install
+  - python3 -m poetry env list
+  - ls -l
+
+post:
+  - cat hyperexecute.yaml
+
+mergeArtifacts: true
+
+uploadArtefacts:
+  - name: Behave-Reports
+    path:
+      - reports/**
+
+testDiscovery:
+  type: raw
+  mode: dynamic
+  command: find features -name "*.feature" -exec basename {} .feature \;
+tunnel: true 
+
+testRunnerCommand: python3 -m poetry -C . run behave features/
+
+jobLabel: [playwright-behave, python, mac, autosplit]
